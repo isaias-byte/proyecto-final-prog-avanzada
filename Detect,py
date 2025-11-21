@@ -1,0 +1,32 @@
+# Importamos librerias
+import torch
+import cv2
+import numpy as np
+
+#Leemos el modelo
+model = torch.hub.load ('ultralytics/yolov5', 'custom', path = 'C:/Users/Isjua/Documents/MAESTRIA/Semestre 2/programacion avanzada/final-project/carro.pt' )
+# Realizamos Videocaptura
+cap = cv2.VideoCapture(0) # Cambia el índice si tienes múltiples cámaras
+
+#Empezamos
+while True:
+    #Realizamos lectura de videocaptura
+    ret, frame = cap.read()
+
+    if not ret or frame is None:
+        print("Error: No se pudo leer la imagen de la cámara. Revisa la conexión o el índice.")
+        break
+
+    #Realizamos deteccion
+    detect = model(frame)
+
+    #Mostramos FPS
+    cv2.imshow('Detector de Carros', np.squeeze(detect.render()))
+
+    #Leer el teclado
+    t = cv2.waitKey(5)
+    if t == 27:
+        break
+
+cap.release()
+cv2.destroyAllWindows()

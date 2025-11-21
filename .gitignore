@@ -1,0 +1,29 @@
+# --- Python e Imports ---
+__pycache__/
+*.pyc
+
+# --- Entornos Virtuales (MUY IMPORTANTE) ---
+# Esto evita que subas las miles de librerías que acabas de instalar
+venv/
+env/
+.venv/
+
+# --- Datos y Modelos Pesados ---
+# GitHub no permite archivos mayores a 100MB.
+# Es mejor ignorar los datasets y modelos entrenados locales.
+*.csv
+*.pt
+*.pth
+*.onnx
+
+# --- Archivos de Sistema y Editor ---
+.vscode/
+.idea/
+.DS_Store
+*.pt
+
+# --- Archivos generados por YOLO/OpenCV ---
+runs/
+*.jpg
+*.png
+*.mp4
